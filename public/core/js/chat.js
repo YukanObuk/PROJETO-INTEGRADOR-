@@ -100,11 +100,16 @@ function listenToInbox() {
         });
 }
 
+<<<<<<< HEAD
 // --- PERFIL PÚBLICO ---
+=======
+// --- PERFIL PÚBLICO (ATUALIZADO BOOTSTRAP) ---
+>>>>>>> colega/main
 function viewUserProfile(uid, uname, ucourse) {
     const sec = document.getElementById('view-public-profile');
     if(!sec) return;
     
+<<<<<<< HEAD
     // Filtra livros do usuário alvo
     const userBooks = allBooksCache.filter(b => b.ownerId === uid);
     
@@ -136,5 +141,45 @@ function viewUserProfile(uid, uname, ucourse) {
                 ${userBooks.length === 0 ? '<p>Nenhum livro visível.</p>' : ''}
             </div>
         </div>`;
+=======
+    // Atualiza o Cabeçalho
+    document.getElementById('public-profile-avatar').innerText = uname.charAt(0).toUpperCase();
+    document.getElementById('public-profile-name').innerText = uname;
+    document.getElementById('public-profile-course').innerText = ucourse || 'Aluno Gran';
+
+    // Lista de livros
+    const listContainer = document.getElementById('public-books-list');
+    const userBooks = allBooksCache.filter(b => b.ownerId === uid);
+    const myWishes = allWishesCache.filter(w => w.userId === currentUserData.uid);
+    
+    listContainer.innerHTML = '';
+
+    if (userBooks.length === 0) {
+        listContainer.innerHTML = '<div class="col-12 text-center text-secondary py-5">Este aluno não tem anúncios no momento.</div>';
+    } else {
+        userBooks.forEach(b => {
+            const isMatch = myWishes.some(w => b.title.toLowerCase().includes(w.title.toLowerCase()));
+            const safeTitle = b.title.replace(/'/g, "\\'");
+            
+            let displayImg = b.image;
+            if (!displayImg || displayImg.includes('via.placeholder.com')) displayImg = "https://books.google.com.br/googlebooks/images/no_cover_thumb.gif";
+
+            listContainer.innerHTML += `
+                <div class="col">
+                    <div class="card h-100 shadow-sm border-0 position-relative" style="border-radius: 12px; overflow: hidden; ${isMatch ? 'border: 2px solid #2196F3 !important;' : ''}">
+                        ${isMatch ? '<span class="position-absolute top-0 end-0 badge bg-primary m-2 shadow-sm">★ Na sua Lista</span>' : ''}
+                        <img src="${displayImg}" class="card-img-top" style="height: 200px; object-fit: cover;" onerror="this.src='https://books.google.com.br/googlebooks/images/no_cover_thumb.gif'">
+                        <div class="card-body d-flex flex-column p-3">
+                            <h6 class="card-title fw-bold text-truncate mb-2">${b.title}</h6>
+                            <div class="mt-auto">
+                                <button onclick="startChat('${uid}', '${uname}', '${safeTitle}')" class="btn btn-primary btn-sm w-100 fw-bold">Interesse</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+        });
+    }
+
+>>>>>>> colega/main
     navTo('view-public-profile');
 }

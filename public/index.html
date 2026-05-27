@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+<<<<<<< HEAD
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -229,4 +230,501 @@
     <script src="../core/js/chat.js"></script>
     <script src="../core/js/main.js"></script>
 </body>
+=======
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>GranBook's Web</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="core/css/style.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#003B8E">
+</head>
+
+<body>
+
+  <!-- VIEW LOGIN -->
+  <section id="view-login" class="view active">
+
+    <!-- container-fluid = largura total da tela | vh-100 = altura total da viewport |p-0 = remove padding | d-flex = ativa flexbox | flex-column = organiza em coluna
+    -->
+    <div class="container-fluid vh-100 p-0 d-flex flex-column">
+
+      <!-- row = linha do grid | g-0 = remove espaçamento entre colunas |lex-grow-1 = ocupa espaço disponível -->
+      <div class="row g-0 flex-grow-1">
+
+        <!-- col-md-6 = metade da tela em md+ | d-none = escondido |d-md-flex = aparece como flex em md+ | flex-column = coluna |
+        justify-content-center = centraliza verticalmente |align-items-center = centraliza horizontalmente | p-5 = padding-->
+        <div class="col-md-6 d-none d-md-flex flex-column justify-content-center align-items-center p-5"
+          style="background: var(--gran-gradient); color: white;">
+
+          <!-- display-3 = título grande | fw-bold = negrito | mb-3 = margem inferior-->
+          <h1 class="display-3 fw-bold mb-3">📚 GranBook's</h1>
+
+          <!-- lead = texto destacado | fs-4 = tamanho da fonte | text-center = centraliza texto-->
+          <p class="lead fs-4 text-center">Seu sebo universitário no Portão.</p>
+        </div>
+
+        <!-- col-md-6 = metade da tela em md+ | bg-white = fundo branco | d-flex = ativa flexbox | justify-content-center = centraliza horizontalmente |
+        align-items-center = centraliza verticalmente | p-4 = padding-->
+        <div class="col-md-6 bg-white d-flex justify-content-center align-items-center p-4">
+
+          <!-- w-100 = largura total -->
+          <div class="w-100" style="max-width: 450px;">
+
+            <!-- mb-4 = margem inferior | d-md-none = esconde em md+ | text-center = centraliza | fw-bold = negrito-->
+            <h2 class="mb-4 d-md-none text-center fw-bold" style="color: #003B8E;">📚 GranBook's</h2>
+
+            <!-- text-dark = texto escuro | text-center = centraliza | mb-4 = margem inferior -->
+            <h3 class="mb-4 text-dark text-center">Acesse sua conta</h3>
+
+            <form id="login-form">
+
+              <!-- mb-3 = margem inferior -->
+              <div class="mb-3">
+
+                <!-- form-label = estilo label | text-secondary = texto cinza |fw-bold = negrito-->
+                <label class="form-label text-secondary fw-bold">Email Institucional</label>
+
+                <!-- form-control = input estilizado |form-control-lg = input grande-->
+                <input type="email" id="login-email" class="form-control form-control-lg"
+                  placeholder="aluno@gran.edu.br" required>
+              </div>
+
+              <!-- mb-4 = margem inferior -->
+              <div class="mb-4">
+
+                <!-- form-label = estilo label | text-secondary = texto cinza |fw-bold = negrito-->
+                <label class="form-label text-secondary fw-bold">Senha</label>
+
+                <!-- form-control = input estilizado | form-control-lg = input grande-->
+                <input type="password" id="login-pass" class="form-control form-control-lg" placeholder="••••••••"
+                  required>
+              </div>
+
+              <!-- btn = botão Bootstrap | btn-lg = botão grande |w-100 = largura total | shadow-sm = sombra pequena -->
+              <button type="submit" id="btn-login" class="btn btn-lg w-100 shadow-sm btn-primary-gran"
+                style="margin-top:10px;">Entrar</button>
+            </form>
+
+            <!-- text-center = centraliza texto | mt-4 = margem superior |mb-0 = remove margem inferior | text-secondary = texto cinza -->
+            <p class="text-center mt-4 mb-0 text-secondary">
+              Novo por aqui?
+
+              <!-- fw-bold = negrito -->
+              <span class="fw-bold" style="cursor: pointer; color: #003B8E;" onclick="navTo('view-register')">
+                Criar conta
+              </span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- VIEW REGISTER -->
+  <section id="view-register" class="view">
+    <div class="container-fluid vh-100 p-0 d-flex flex-column">
+      <div class="row g-0 flex-grow-1">
+        <div class="col-md-6 d-none d-md-flex flex-column justify-content-center align-items-center p-5"
+          style="background-color: #003B8E; color: white;">
+          <h1 class="display-4 fw-bold mb-3">Junte-se a nós!</h1>
+          <p class="lead fs-5 text-center">Crie sua conta para trocar livros no GranBook's.</p>
+        </div>
+        <div class="col-md-6 bg-white d-flex justify-content-center align-items-center p-4">
+          <div class="w-100" style="max-width: 450px;">
+            <button class="btn btn-link text-decoration-none text-secondary p-0 mb-4 d-flex align-items-center"
+              onclick="navTo('view-login')">
+              <span class="material-icons me-2">arrow_back</span> Voltar para o Login
+            </button>
+            <h2 class="mb-4 text-dark fw-bold">Criar Conta</h2>
+            <form id="register-form">
+              <div class="mb-3">
+                <label for="reg-name" class="form-label text-secondary fw-bold">Nome Completo</label>
+                <input type="text" class="form-control form-control-lg" id="reg-name" required>
+              </div>
+              <div class="mb-3">
+                <label for="reg-course" class="form-label text-secondary fw-bold">Curso</label>
+                <input list="cursos-gran" class="form-control form-control-lg" id="reg-course" required>
+                <datalist id="cursos-gran">
+                  <option value="Análise e Desenv. de Sistemas">
+                  <option value="Direito">
+                  <option value="Engenharia Civil">
+                  <option value="Enfermagem">
+                  <option value="Psicologia">
+                  <option value="Administração">
+                </datalist>
+              </div>
+              <div class="mb-3">
+                <label for="reg-email" class="form-label text-secondary fw-bold">Email</label>
+                <input type="email" class="form-control form-control-lg" id="reg-email" required>
+              </div>
+              <div class="mb-4">
+                <label for="reg-pass" class="form-label text-secondary fw-bold">Senha</label>
+                <input type="password" class="form-control form-control-lg" id="reg-pass" required>
+              </div>
+              <button type="submit" id="btn-register" class="btn btn-lg w-100 shadow-sm btn-primary-gran"
+                style="margin-top:10px;">Confirmar Cadastro</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW HOME -->
+  <section id="view-home" class="view">
+    <div class="container mt-4 mb-5 pb-5">
+      <header class="d-flex justify-content-between align-items-center mb-4">
+        <div class="header-text">
+          <small class="text-secondary fs-6">Olá, <span id="user-first-name"
+              class="fw-bold text-dark">ALUNO</span></small>
+        </div>
+        <div class="bg-primary text-white rounded-circle d-flex justify-content-center align-items-center shadow-sm"
+          id="home-avatar" onclick="navTo('view-profile')"
+          style="width: 45px; height: 45px; cursor: pointer; font-size: 1.2rem; font-weight: bold;">U</div>
+      </header>
+
+      <div class="search-container mb-4">
+        <div class="input-group shadow-sm">
+          <span class="input-group-text bg-white border-end-0 text-secondary"><span
+              class="material-icons">search</span></span>
+          <input type="text" id="search-input" class="form-control border-start-0 py-2" placeholder="Buscar no sebo..."
+            oninput="filterSearch()">
+        </div>
+      </div>
+
+      <div class="p-4 mb-4 text-white rounded-4 shadow-sm d-flex justify-content-between align-items-center"
+        style="background-color: #003B8E;">
+        <div class="hero-content">
+          <h3 class="fw-bold mb-2">Bem-vindo ao GranBook's!</h3>
+          <p class="mb-4 opacity-75">O que você deseja fazer hoje?</p>
+          <div class="d-flex gap-2 hero-actions flex-wrap">
+            <button onclick="toggleModal()" class="btn btn-light text-primary fw-bold d-flex align-items-center px-3"
+              type="button" style="min-width: max-content; flex-shrink: 0;">
+              <span class="material-icons me-2">add_circle_outline</span> <span class="text-nowrap">Anunciar</span>
+            </button>
+            <button onclick="openWishModal()" class="btn btn-outline-light d-flex align-items-center px-3" type="button"
+              style="min-width: max-content; flex-shrink: 0;">
+              <span class="material-icons me-2">search</span> <span class="text-nowrap">Procurar</span>
+            </button>
+          </div>
+        </div>
+        <span class="material-icons d-none d-md-block" style="font-size: 100px; opacity: 0.2;">menu_book</span>
+      </div>
+
+      <div class="d-flex flex-wrap gap-2 mb-4 category-list">
+        <button class="btn btn-primary rounded-pill px-3 cat-chip active"
+          onclick="filterBooks('Todos', this)">Todos</button>
+        <button class="btn btn-outline-primary rounded-pill px-3 cat-chip"
+          onclick="filterBooks('Religioso', this)">Religioso</button>
+        <button class="btn btn-outline-primary rounded-pill px-3 cat-chip"
+          onclick="filterBooks('Fantasia', this)">Fantasia</button>
+        <button class="btn btn-outline-primary rounded-pill px-3 cat-chip"
+          onclick="filterBooks('Tecnologia', this)">Tecnologia</button>
+        <button class="btn btn-outline-primary rounded-pill px-3 cat-chip"
+          onclick="filterBooks('Direito', this)">Direito</button>
+      </div>
+
+      <div class="d-flex justify-content-between align-items-end mb-3 section-title">
+        <h3 class="fw-bold text-dark mb-0 fs-4">Recém Chegados</h3>
+      </div>
+      <div id="book-feed" class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3">
+        <div class="col-12 text-center mt-5">
+          <p class="text-secondary">Carregando...</p>
+        </div>
+      </div>
+
+      <button
+        class="btn btn-primary rounded-circle shadow-lg position-fixed d-flex justify-content-center align-items-center d-md-none fab-add"
+        onclick="toggleModal()" style="bottom: 80px; right: 20px; width: 60px; height: 60px; z-index: 1000;">
+        <span class="material-icons" style="font-size: 30px;">add</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- VIEW PROFILE -->
+  <section id="view-profile" class="view">
+    <div class="profile-header-container"
+      style="background: var(--gran-gradient); color: white; padding: 40px 20px; text-align: center;">
+      <button onclick="logout()" class="btn-logout-simple">Sair <span class="material-icons"
+          style="font-size: 14px;">logout</span></button>
+      <div class="avatar-large" id="profile-avatar">U</div>
+      <h3 id="profile-name" class="mt-2 fw-bold">...</h3>
+      <span class="course-badge" id="profile-course">...</span>
+    </div>
+    <div class="profile-tabs d-flex justify-content-center border-bottom">
+      <button class="tab-btn active p-3 border-0 bg-transparent fw-bold" onclick="switchProfileTab('books', this)">Meus
+        Anúncios</button>
+      <button class="tab-btn p-3 border-0 bg-transparent text-secondary"
+        onclick="switchProfileTab('wishes', this)">Lista de Desejos</button>
+    </div>
+    <div class="container mt-4">
+      <div id="tab-books">
+        <div id="my-books-list" class="row row-cols-2 row-cols-md-5 g-3"></div>
+      </div>
+      <div id="tab-wishes" style="display: none;">
+        <div id="my-wishes-list" class="row row-cols-2 row-cols-md-5 g-3"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW PUBLIC PROFILE -->
+  <section id="view-public-profile" class="view">
+    <div class="profile-header-container position-relative"
+      style="background: var(--gran-gradient); color: white; padding: 40px 20px; text-align: center;">
+      <button onclick="navTo('view-home')"
+        class="btn btn-link text-white position-absolute top-0 start-0 m-3 text-decoration-none d-flex align-items-center">
+        <span class="material-icons me-1">arrow_back</span> Voltar
+      </button>
+      <div class="avatar-large mx-auto shadow-sm" id="public-profile-avatar"
+        style="width: 80px; height: 80px; font-size: 2.5rem; display: flex; align-items: center; justify-content: center;">
+        U</div>
+      <h3 id="public-profile-name" class="mt-3 fw-bold mb-1">...</h3>
+      <span class="badge bg-light text-primary px-3 py-2 rounded-pill mt-2 shadow-sm"
+        id="public-profile-course">...</span>
+    </div>
+
+    <div class="container mt-4 mb-5 pb-5">
+      <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-2">
+        <h4 class="fw-bold text-dark m-0">Anúncios deste aluno</h4>
+      </div>
+      <div id="public-books-list" class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3">
+        <div class="col-12 text-center mt-4">
+          <p class="text-secondary">Carregando anúncios...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW INBOX -->
+  <section id="view-inbox" class="view">
+    <header class="inbox-header" style="background: var(--gran-gradient); padding: 30px; color: white;">
+      <div class="container">
+        <h2 class="fw-bold">Mensagens</h2>
+        <p class="mb-0" style="opacity: 0.8;">Suas negociações</p>
+      </div>
+    </header>
+    <div class="container py-3">
+      <div id="inbox-list" class="chat-list list-group list-group-flush">
+        <p class="text-center text-muted mt-5">Carregando conversas...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW CHAT -->
+  <section id="view-chat" class="view" style="background:#F0F2F5;">
+    <div class="container vh-100 p-0 d-flex flex-column">
+      <header class="p-3 shadow-sm d-flex align-items-center text-white" style="background: var(--gran-gradient);">
+        <button onclick="navTo('view-inbox')" class="btn btn-link text-white p-0 me-3"><span
+            class="material-icons">arrow_back</span></button>
+        <div class="bg-light text-primary rounded-circle d-flex justify-content-center align-items-center fw-bold me-3"
+          style="width: 40px; height: 40px;"><span id="chat-user-initial">C</span></div>
+        <h5 id="chat-user-name" class="mb-0 fw-bold">Chat</h5>
+      </header>
+      <div id="chat-messages" class="flex-grow-1 p-4 overflow-y-auto d-flex flex-column gap-3">
+        <div class="text-center text-muted small my-3">Segurança GranBook's: Nunca faça pagamentos fora da universidade.
+        </div>
+      </div>
+      <div class="p-3 bg-white border-top shadow-lg">
+        <div class="input-group">
+          <input type="text" id="message-input" class="form-control border-light bg-light py-2"
+            placeholder="Escreva sua mensagem...">
+          <button class="btn btn-primary d-flex align-items-center px-4" onclick="sendMessage()"><span
+              class="material-icons">send</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL ADICIONAR -->
+  <div id="modal-add" class="modal-overlay">
+    <div class="modal-content shadow-lg border-0 p-0" style="max-width: 500px; overflow: hidden;">
+      <div class="d-flex justify-content-between align-items-center p-3 text-white"
+        style="background: var(--gran-gradient);">
+        <h3 class="m-0 fs-5 fw-bold">Anunciar Livro</h3>
+        <span class="material-icons close-btn" onclick="toggleModal()" style="cursor: pointer;">close</span>
+      </div>
+      <div class="p-4 bg-white">
+        <label class="form-label text-secondary fw-bold">Título do Livro</label>
+        <div class="input-group mb-3" style="position: relative;">
+          <span class="input-group-text bg-light border-end-0 text-secondary"><span class="material-icons"
+              style="font-size: 20px;">book</span></span>
+          <input type="text" id="book-title" placeholder="Digite o nome..." class="form-control border-start-0 bg-light"
+            autocomplete="off">
+          <div id="suggestions-list" class="suggestions-box shadow-sm mb-3"></div>
+        </div>
+        <label class="form-label text-secondary fw-bold">Categoria</label>
+        <select id="book-category" class="form-select bg-light mb-3">
+          <option value="" disabled selected>Selecione...</option>
+          <option value="Religioso">Religioso</option>
+          <option value="Tecnologia">Tecnologia</option>
+          <option value="Direito">Direito</option>
+          <option value="Fantasia">Fantasia</option>
+          <option value="Outros">Outros</option>
+        </select>
+        <div id="app-vue-estado" class="mb-4 mt-2">
+
+          <!-- Campo conectado ao Vue -->
+          <label class="form-label text-secondary fw-bold">Estado de Conservação</label>
+
+          <!-- 
+          v-model="estadoLivro" = liga o select à variável estadoLivro.
+          Sempre que o usuário selecionar algo, o valor é atualizado automaticamente.
+          -->
+          <select v-model="estadoLivro" class="form-select bg-light mb-2">
+
+            <!-- Placeholder inicial -->
+            <option value="" disabled>Selecione o estado...</option>
+
+            <!-- Valores que serão armazenados em estadoLivro -->
+            <option value="Novo">Novo</option>
+            <option value="Seminovo">Seminovo</option>
+            <option value="Usado">Usado</option>
+          </select>
+
+          <!-- 
+          v-if="estadoLivro" = só exibe esta div se estadoLivro tiver valor.
+          
+          :class="corAlerta" = adiciona dinamicamente a classe retornada
+          pela propriedade computada corAlerta.
+          -->
+          <div v-if="estadoLivro" class="p-3 mt-2 rounded shadow-sm text-white" :class="corAlerta"
+            style="transition: 0.3s;">
+
+            <div class="d-flex align-items-center gap-2 mb-1">
+
+              <!-- Exibe dinamicamente o ícone retornado por icone -->
+              <span class="material-icons">{{ icone }}</span>
+
+              <!-- Exibe dinamicamente o título -->
+              <h6 class="m-0 fw-bold">{{ mensagemTitulo }}</h6>
+            </div>
+
+            <!-- Exibe dinamicamente a descrição -->
+            <p class="mb-0 small" style="opacity: 0.9;">{{ mensagemDica }}</p>
+          </div>
+
+        </div>
+        <input type="hidden" id="book-img">
+        <button onclick="saveBook()" class="btn btn-primary-gran w-100 py-3 fw-bold text-uppercase">Anunciar
+          Agora</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DESEJO -->
+  <div id="modal-wish" class="modal-overlay">
+    <div class="modal-content shadow-lg border-0 p-0" style="max-width: 450px; overflow: hidden;">
+      <div class="d-flex justify-content-between align-items-center p-3 text-white"
+        style="background: var(--gran-gradient);">
+        <h3 class="m-0 fs-5 fw-bold">O que você procura?</h3>
+        <span class="material-icons close-btn" onclick="openWishModal()" style="cursor: pointer;">close</span>
+      </div>
+      <div class="p-4 bg-white">
+        <p class="text-secondary mb-4" style="font-size: 0.9rem;">Te avisaremos se alguém anunciar este livro.</p>
+        <div class="mb-4" style="position: relative;">
+          <label for="wish-title" class="form-label text-secondary fw-bold">Nome do Livro</label>
+          <div class="input-group">
+            <span class="input-group-text bg-light border-end-0 text-secondary"><span class="material-icons"
+                style="font-size: 20px;">search</span></span>
+            <input type="text" id="wish-title" class="form-control border-start-0 bg-light"
+              placeholder="Digite o nome..." autocomplete="off">
+          </div>
+          <div id="wish-suggestions" class="suggestions-box shadow-sm mt-1"></div>
+        </div>
+        <input type="hidden" id="wish-img">
+        <button onclick="saveWish()" class="btn btn-primary-gran w-100 py-3 fw-bold text-uppercase">Salvar
+          Desejo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVEGAÇÃO MOBILE -->
+  <nav class="bottom-nav" id="main-nav" style="display: none;">
+    <button onclick="navTo('view-home')" class="nav-btn active"><span class="material-icons">home</span>Início</button>
+    <button onclick="navTo('view-inbox')" class="nav-btn" style="position:relative;">
+      <span class="material-icons">chat</span>Chat
+      <span id="nav-badge"
+        style="display:none; position:absolute; top:5px; right:30%; width:8px; height:8px; background:red; border-radius:50%;"></span>
+    </button>
+    <button onclick="navTo('view-profile')" class="nav-btn"><span class="material-icons">person</span>Perfil</button>
+  </nav>
+
+
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+  <script>
+    // A instância observa o estado 'estadoLivro'. Quando ocorre uma alteração, 
+    // o framework recalcula automaticamente a cor, o ícone e os textos. A interface (DOM) 
+    // é atualizada instantaneamente, oferecendo feedback sem recarregar a página (comportamento SPA).
+
+    // Desestrutura o método createApp da biblioteca Vue
+    const { createApp } = Vue;
+
+    // Cria uma aplicação Vue
+    createApp({
+
+      // data() = armazena dados reativos da aplicação
+      data() {
+        return {
+
+          // estadoLivro inicia vazio
+          estadoLivro: ''
+        }
+      },
+
+      // computed = propriedades calculadas automaticamente
+      computed: {
+
+        // Define a cor do alerta conforme o estado do livro
+        corAlerta() {
+          if (this.estadoLivro === 'Novo') return 'bg-success'; // Verde
+          if (this.estadoLivro === 'Seminovo') return 'bg-primary'; // Azul
+          return 'bg-warning text-dark'; // Amarelo
+        },
+
+        // Define o ícone exibido
+        icone() {
+          if (this.estadoLivro === 'Novo') return 'check_circle';
+          if (this.estadoLivro === 'Seminovo') return 'info';
+          return 'warning';
+        },
+
+        // Define o título da mensagem
+        mensagemTitulo() {
+          if (this.estadoLivro === 'Novo') return 'Estado: Excelente';
+          if (this.estadoLivro === 'Seminovo') return 'Estado: Padrão';
+          return 'Estado: Regular';
+        },
+
+        // Define o texto descritivo da dica
+        mensagemDica() {
+          if (this.estadoLivro === 'Novo') return 'Perfeito para trocas. Livro sem sinais de manuseio prévio.';
+          if (this.estadoLivro === 'Seminovo') return 'Lido poucas vezes. Pode apresentar leves desgastes na capa ou marcações a lápis que não atrapalham a leitura.';
+          return 'Apresenta desgaste visível, como orelhas, rasuras ou lombada gasta. O foco desta categoria é 100% no conteúdo.';
+        }
+      }
+
+      // Monta a aplicação no elemento com id="app-vue-estado"
+    }).mount('#app-vue-estado');
+  </script>
+  <!-- SCRIPTS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+
+
+  <script src="core/js/config.js"></script>
+  <script src="core/js/ui.js"></script>
+  <script src="core/js/auth.js"></script>
+  <script src="core/js/books.js"></script>
+  <script src="core/js/chat.js"></script>
+  <script src="core/js/main.js"></script>
+</body>
+
+>>>>>>> colega/main
 </html>
